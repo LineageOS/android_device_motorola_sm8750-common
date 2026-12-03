@@ -67,7 +67,11 @@ blob_fixups: blob_fixups_user_type = {
         ),
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .add_line_if_missing('sensors.moto_ext.so'),
-    'vendor/lib64/hw/libaudioeffecthal.qti.so': blob_fixup()
+    (
+        'vendor/bin/hw/motorola.hardware.sensorext-service',
+        'vendor/lib64/hw/libaudioeffecthal.qti.so',
+        'vendor/lib64/soundfx/libquasar.so',
+    ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
     'vendor/etc/seccomp_policy/syshealthmon.policy': blob_fixup()
         .add_line_if_missing('lseek: 1'),
